@@ -1,15 +1,17 @@
 package com.jg.model;
 
+import java.math.BigDecimal;
+
 /**
  * Created by Gabor on 2019.03.30..
  */
 public class Transaction {
     private String accountNo;
     private String currency;
-    private Double amount;
-    private Double rate;
+    private BigDecimal amount;
+    private BigDecimal rate;
 
-    public Transaction(String accountNo, String currency, Double amount, Double rate) {
+    public Transaction(String accountNo, String currency, BigDecimal amount, BigDecimal rate) {
         this.accountNo = accountNo;
         this.currency = currency;
         this.amount = amount;
@@ -20,11 +22,11 @@ public class Transaction {
         return currency;
     }
 
-    public Double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public Double getRate() {
+    public BigDecimal getRate() {
         return rate;
     }
 
@@ -36,7 +38,7 @@ public class Transaction {
     public String toString() {
         return "Transaction; AccountNo:" + accountNo +
                 " currency:" + currency +
-                " amount:" + amount +
-                " rate:" + rate;
+                " amount:" + amount.toPlainString() +
+                " rate:" + (rate == null ? null : rate.toPlainString());
     }
 }
