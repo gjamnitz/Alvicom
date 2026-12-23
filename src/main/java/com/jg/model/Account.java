@@ -1,14 +1,16 @@
 package com.jg.model;
 
+import java.math.BigDecimal;
+
 /**
  * Created by Gabor on 2019.03.30..
  */
 public class Account {
     private String accountNo;
     private String currency;
-    private double balance;
+    private BigDecimal balance;
 
-    public Account(String accountNo, String currency, double balance) {
+    public Account(String accountNo, String currency, BigDecimal balance) {
         this.accountNo = accountNo;
         this.currency = currency;
         this.balance = balance;
@@ -22,11 +24,11 @@ public class Account {
         return currency;
     }
 
-    public Double getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public void setBalance(double balance) {
+    public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
 
@@ -34,6 +36,6 @@ public class Account {
     public String toString() {
         return "Account; No:" + accountNo +
                " currency:" + currency +
-               " balance:" + balance;
+               " balance:" + balance.toPlainString();
     }
 }
